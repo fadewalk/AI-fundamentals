@@ -12,3 +12,16 @@
 .md-typeset .admonition, .md-typeset details { border-radius: 8px; }
 /* 代码圆角 */
 .md-typeset pre > code { border-radius: 8px; }
+
+/* —— 排版精修（2026-12） —— */
+/* 正文节奏：行高与段距（长中文文档阅读性） */
+.md-typeset { line-height: 1.78; }
+.md-typeset p { margin: .9em 0; }
+/* 标题节奏：h2/h3 上方留白拉开层级 */
+.md-typeset h2 { margin-top: 2.2em; }
+.md-typeset h3 { margin-top: 1.6em; }
+/* 图片：圆角；暗色模式下给透明底图加白衬底（否则黑字示意图看不清） */
+.md-typeset img { border-radius: 8px; }
+html[data-md-color-scheme="slate"] .md-typeset img { background: #fff; }
+/* 引用块：左侧强调条 */
+.md-typeset blockquote { border-left: 4px solid var(--md-primary-fg-color); padding-left: 1em; color: var(--md-default-fg-color--light); }

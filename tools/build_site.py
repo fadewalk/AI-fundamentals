@@ -256,7 +256,7 @@ INDEX_MD = """# AI-Fundamentals · 中文 AI 基础设施知识库（导航增�
 只重新做了组织方式——左侧目录树、右上角全文搜索、每页底部上一页/下一页、深浅色切换。
 
 !!! tip "为什么有这个站"
-    原仓库 590+ 篇 Markdown 只有平铺的 README 链接树，没有菜单、没有搜索、来回跳转要反复"后退"。
+    原仓库 800+ 篇 Markdown 只有平铺的 README 链接树，没有菜单、没有搜索、来回跳转要反复"后退"。
     本站用 mkdocs-material 按目录结构自动生成导航，每周自动同步上游更新。
 
 ## 章节导航
@@ -279,7 +279,7 @@ INDEX_MD = """# AI-Fundamentals · 中文 AI 基础设施知识库（导航增�
 
 ## 相关站点
 
-- [AI Infra 可视化学习课程](https://fadewalk.github.io/ai-infra-visual-course/) —— 面向 SRE 转型的小白化可视化课程（动画/交互/面试题库），与本知识库互补：先在课程里建立直觉，再回这里深入。
+- [AI Infra 可视化学习课程](https://fadewalk.github.io/ai-infra-visual-course/) —— 面向 SRE 转型的小白化可视化课程（动画/交互/面试题库/四周实操计划），与本知识库互补：先在课程里建立直觉，再回这里深入。
 
 ## 本站如何维护
 
