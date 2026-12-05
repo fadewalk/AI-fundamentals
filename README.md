@@ -14,6 +14,12 @@
 
 ---
 
+## 0. 可视化入门：从 SRE 到 AI Infra（推荐从这里开始）
+
+如果你有 Linux / Kubernetes / 云原生基础，但对 GPU 训练、推理与调度陌生，先读这套可视化入门课（6 课 + 运维加餐，含动画与测验）：**[在线站点 · AI Infra 可视化学习课程](https://fadewalk.github.io/ai-infra-visual-course/)**（源码仓库 [fadewalk/ai-infra-visual-course](https://github.com/fadewalk/ai-infra-visual-course)）。课程目录与本仓库章节 1:1 对齐，每课末尾都链回硬核原文——先建立直觉，再深入原理。本仓库 `00_visual_learning/` 目录保留首批课程存档。
+
+---
+
 ## 1. 硬件架构与互连技术
 
 涵盖单机基础计算芯片（GPU、TPU）设计原理，PCIe、NVLink 高速互连总线协议，GPUDirect 跨节点直通技术，GPU/NIC/NVMe/DPU/CXL 的 DMA engine 路径，以及 NVIDIA GB300 NVL72 等异构融合超级芯片的系统级架构与延迟金字塔模型。详细内容请访问：**[硬件架构与互连技术](01_hardware_architecture/README.md)**。
