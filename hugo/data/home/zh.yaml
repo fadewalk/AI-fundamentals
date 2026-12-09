@@ -6,8 +6,8 @@ hero:
   title_lines:
     - words: [{ text: 从一张 GPU， }]
     - words: [{ text: 读到一整套 Agent。 }]
-  lead: 硬件架构、集群运维、云原生平台、LLM 理论、推理系统、Agent 与 RAG —— 800 多篇中文长文按目录层级排好，读完一条线就是一套完整的 AI 基础设施认知。
-  note: 15 个分区 · 816 篇文档 · 全站离线搜索
+  lead: 硬件架构、集群运维、云原生平台、LLM 理论、推理系统、Agent 与 RAG —— 900 多篇中文长文按目录层级排好，读完一条线就是一套完整的 AI 基础设施认知。
+  note: 15 个分区 · 916 篇文档 · 全站离线搜索
   actions:
     - { label: 打开知识地图, url: docs/map/, icon: fa-solid fa-map, style: primary }
     - { label: 按分区浏览, url: docs/, style: ghost }
@@ -17,7 +17,7 @@ metrics:
   animate: false
   items:
     - { value: 15, label: 主题分区 }
-    - { value: 816, label: 中文文档 }
+    - { value: 916, label: 中文文档 }
     - { value: 800, suffix: '+', label: 张架构图 }
 
 cards:
