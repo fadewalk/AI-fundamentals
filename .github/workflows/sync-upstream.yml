@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -36,4 +37,8 @@ jobs:
           else
             echo "同步到上游 $(git rev-parse --short upstream/main)，推送并触发重新部署"
             git push origin main
+            # GITHUB_TOKEN 推的提交不会再触发 push 工作流，这里显式拉起构建
+            gh workflow run pages.yml --ref main
           fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
