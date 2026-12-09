@@ -2,7 +2,7 @@
 > **URL**：https://blog.cloudflare.com/pq-is-still-safe/
 > **发布日期**：2026-12-01（published_time：2026-12-01T01:04:14Z；2026-12-03 增补更新注记，modified_time 2026-12-03T17:52:12Z）
 > **抓取日期**：2026-12-07
-> **说明**：Cloudflare 密码学团队（JP Aumasson、Mari Galicer、Christopher Patton、Bas Westerbaan）对 Anthropic 格密码论文的评估博客，实际标题用词为 "still safe"。全文保存（站内导航/标签列表/多语言切换等样板略）。注：卡兹克文章译作《后量子密码学依然是安全的》即此文。
+> **说明**：Cloudflare 密码学团队（JP Aumasson、Mari Galicer、Christopher Patton、Bas Westerbaan）对 Anthropic 格密码论文的评估博客，实际标题用词为 "still safe"。全文保存（站内导航/标签列表/多语言切换等样板略）。
 
 ---
 

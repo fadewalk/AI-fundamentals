@@ -24,4 +24,4 @@ NIST, along with others, has produced PQC migration guidance that should be used
 
 ---
 
-*抓取备注：全文全录。NIST 官网导航出现「Super intelligence」一级栏目（与 10 号政府声明的 SI 措辞一致）。此文件将 01 号转述的「NIST 重估传统算法寿命」升级为一手出处。*
+*抓取备注：全文全录。NIST 官网导航出现「Super intelligence」一级栏目（与政府声明的 SI 措辞一致）。此文件为「NIST 重估传统算法寿命」提供一手出处。*
