@@ -19,3 +19,4 @@ python3 tools/check_site.py      # 站内链接、图片可达性与“无密码
 - 上游 Markdown 不改：标题、front matter、链接改写都在 `tools/build_hugo.py` 里做。加新目录/新文章后重跑脚本即可，排序按文件名（数字前缀优先）。
 - 站点公开可读：**不设密码门、不做前端解密**；只构建中文单语，不生成 `/en/`，也不加英文翻译目录。
 - `.pptx/.ppt/.mp4/.zip/.docx/.xlsx` 不进站点，链接指回上游 GitHub；PDF、图片、HTML 演示页随站点托管。
+- 同步上游就在本仓库做，不需要另存一份镜像：`git fetch upstream && git merge upstream/main`，合并后重跑上面三条命令再推送。冲突通常只出在手改过的正文。
