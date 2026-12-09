@@ -1,0 +1,68 @@
+# AI Fundamentals · AI 基础设施知识库 — Hugo + OINK
+# 单语中文站点：不构建英文版本，不设密码门、不做前端解密。
+title: AI 基础设施知识库
+baseURL: https://fadewalk.github.io/AI-fundamentals/
+canonifyURLs: true
+defaultContentLanguage: zh
+enableRobotsTXT: true
+enableEmoji: true
+timeZone: Asia/Shanghai
+
+languages:
+  zh:
+    label: 简体中文
+    locale: zh-CN
+    weight: 1
+    title: AI 基础设施知识库
+    hasCJKLanguage: true
+    params:
+      description: 从芯片架构到 Agent 与推理系统的中文 AI 基础设施知识库，800 多篇文档按目录顺序可读。
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+      autoHeadingIDType: github
+      wrapStandAloneImageWithinParagraph: false
+  highlight:
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+
+outputs:
+  home: [HTML, RSS, markdown, LLMS]
+  page: [HTML, markdown]
+  section: [HTML, RSS, print, markdown]
+
+params:
+  offline_search: true
+  offline_search_index: content
+  page_width: normal
+  copyright:
+    authors: AI Fundamentals 知识库
+    from_year: 2025
+  repo: https://github.com/fadewalk/AI-fundamentals
+  ui:
+    preset: paper
+    preset_menu: [paper, slate, github, ink, news, terminal]
+    dark_mode: true
+    section_index: cards
+    section_index_columns: 2
+    sidebar_menu_foldable: true
+    sidebar_expand_levels: 2
+    # 侧栏模板按当前页裁到第 2 层，需要服务端知道“当前页在哪”，因此关掉侧栏缓存
+    sidebar_cache_limit: 1000000
+    sidebar_root_menu: false
+    reading_time: true
+    language_suggest: false
+    backlinks: false
+    compare: false
+    landing_search: true
+
+module:
+  imports:
+    - path: github.com/pgsty/oink

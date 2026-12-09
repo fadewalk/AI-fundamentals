@@ -208,3 +208,10 @@ Gemfile.lock
 
 # vLLM 十讲：deck 由 ppt-outline 生成、PowerPoint 本地维护，不入库
 10_ai_related_course/vllm_course/**/*.pptx
+
+# Hugo 站点（OINK）：构建产物与由 tools/build_hugo.py 生成的镜像内容不入库
+hugo/public/
+hugo/resources/
+hugo/.hugo_build.lock
+hugo/content/docs/
+hugo/static/docs/

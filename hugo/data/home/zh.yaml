@@ -1,0 +1,110 @@
+sections: [hero, metrics, cards, cta]
+
+hero:
+  eyebrow: AI Fundamentals · 中文知识库
+  align: center
+  title_lines:
+    - words: [{ text: 从一张 GPU， }]
+    - words: [{ text: 读到一整套 Agent。 }]
+  lead: 硬件架构、集群运维、云原生平台、LLM 理论、推理系统、Agent 与 RAG —— 800 多篇中文长文按目录层级排好，读完一条线就是一套完整的 AI 基础设施认知。
+  note: 15 个分区 · 816 篇文档 · 全站离线搜索
+  actions:
+    - { label: 打开知识地图, url: docs/map/, icon: fa-solid fa-map, style: primary }
+    - { label: 按分区浏览, url: docs/, style: ghost }
+
+metrics:
+  title: 这个库有多大
+  animate: false
+  items:
+    - { value: 15, label: 主题分区 }
+    - { value: 816, label: 中文文档 }
+    - { value: 800, suffix: '+', label: 张架构图 }
+
+cards:
+  eyebrow: 从哪里开始
+  title: 十五条主线，按硬件到应用的顺序排
+  columns: 3
+  link_label: 进入
+  items:
+    - title: 硬件架构与互连
+      meta: GPU / TPU / PCIe / NVLink
+      icon: fa-solid fa-microchip
+      desc: 单机芯片设计、高速互连协议、GPUDirect 与 DMA 路径，以及 GB300 NVL72 这类机柜级系统。
+      url: docs/01_hardware_architecture/
+    - title: GPU 编程
+      meta: CUDA 从入门到调优
+      icon: fa-solid fa-code
+      desc: 从装好容器到写出跑得好的 Kernel，覆盖执行模型、访存层次、算子优化与 Profiling。
+      url: docs/02_gpu_programming/
+    - title: 华为 NPU 编程
+      meta: Ascend 全链路
+      icon: fa-solid fa-layer-group
+      desc: 环境搭建、架构原理、框架实战、工具链、算子开发、量化与多卡训练。
+      url: docs/02_npu_programming/
+    - title: DPU 编程
+      meta: BlueField / DOCA
+      icon: fa-solid fa-network-wired
+      desc: 把网络转发、存储 IO、加解密从主机 CPU 卸载到 DPU，以及开发者怎么向它编程。
+      url: docs/02_dpu_programming/
+    - title: AI 集群运维
+      meta: 从 1 张卡到上百张
+      icon: fa-solid fa-server
+      desc: 多卡之后的通信、调度、故障与性能问题：要看什么、要调什么、要防什么。
+      url: docs/03_ai_cluster_ops/
+    - title: 云原生 AI 平台
+      meta: Kubernetes + GPU
+      icon: fa-solid fa-cubes
+      desc: 当 K8s 调度撞上异构、昂贵、独占的 GPU：设备插件、队列、弹性、多租户。
+      url: docs/04_cloud_native_ai_platform/
+    - title: 模型训练与微调
+      meta: 后训练 / SFT / RL
+      icon: fa-solid fa-sliders
+      desc: 基座之后的工程链路：后训练方法论、评测基准、评测数据生成与训练系统问题。
+      url: docs/05_model_training_and_fine_tuning/
+    - title: LLM 理论与基础
+      meta: Token / Embedding / 注意力
+      icon: fa-solid fa-brain
+      desc: 文本怎么切成 token、语义怎么压成向量、推理能力从哪来、幻觉从哪漏。
+      url: docs/06_llm_theory_and_fundamentals/
+    - title: RAG 与工具生态
+      meta: 检索、知识图谱、解析
+      icon: fa-solid fa-magnifying-glass
+      desc: chunking / embedding 基本功，GraphRAG / KAG 图驱动推理，以及 PDF 解析工具横评。
+      url: docs/07_rag_and_tools/
+    - title: Agent 开发与实践
+      meta: 认知回路到生产落地
+      icon: fa-solid fa-robot
+      desc: 上下文与记忆、工具协议、Sandbox、多智能体协作，以及企业级系统的工程边界。
+      url: docs/08_agentic_system/
+    - title: 推理系统
+      meta: 显存、算力、延迟
+      icon: fa-solid fa-gauge-high
+      desc: KV Cache、Prefix Caching、调度与并行、vLLM / SGLang 源码，直到成本核算。
+      url: docs/09_inference_system/
+    - title: AI 相关课程
+      meta: 课件与训练营
+      icon: fa-solid fa-graduation-cap
+      desc: 从 AI 基础设施到 AI 编程实战、智能体开发的系统性课程与讲稿。
+      url: docs/10_ai_related_course/
+    - title: AI Native 全栈实践
+      meta: 人机协同工程
+      icon: fa-solid fa-wand-magic-sparkles
+      desc: AI Native 不等于处处用 LLM：分层框架、Owner 边界与可上线的人机协同方法。
+      url: docs/11_ai_native_everything/
+    - title: LLM 应用开发与编排
+      meta: 从 Software 1.0 到 3.0
+      icon: fa-solid fa-diagram-project
+      desc: 用编程语言、框架与编排工具搭建复杂 LLM 应用，以及 Harness 工程实践。
+      url: docs/98_llm_programming/
+    - title: 杂项与专题
+      meta: 不易归类的长文
+      icon: fa-solid fa-box-archive
+      desc: 版本发布稿、专题合集与其他跨领域文章。
+      url: docs/99_misc/
+
+cta:
+  title: 不确定从哪读，就先看地图。
+  text: 知识地图按「先硬件、再系统、最后应用」把整库串成一条线，每一段都标了前置依赖。
+  label: 打开知识地图
+  url: docs/map/
+  style: primary

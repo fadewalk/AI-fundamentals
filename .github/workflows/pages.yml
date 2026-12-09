@@ -20,22 +20,42 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
-          cache-dependency-path: tools/requirements.txt
-      - name: Install mkdocs-material
-        run: pip install -r tools/requirements.txt
-      - name: Assemble site (copy docs + generate nav)
-        run: python3 tools/build_site.py
-      - name: Build
-        run: mkdocs build -f build/mkdocs.yml -d ../build/site
+
+      - name: Setup Go (Hugo Modules)
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.171.2'
+
+      - name: Assemble content (Markdown -> hugo/content/docs)
+        run: python3 tools/build_hugo.py
+
+      - name: Build site
+        run: >
+          hugo --source hugo
+          --environment production
+          --baseURL https://fadewalk.github.io/AI-fundamentals/
+          --cleanDestinationDir
+          --minify
+          --printPathWarnings
+
+      - name: Verify internal links
+        run: python3 tools/check_site.py
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build/site
+          path: hugo/public
 
   deploy:
     needs: build
