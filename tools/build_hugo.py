@@ -223,7 +223,9 @@ class Builder:
                 return self.dirs[bare] + anchor
             if (ROOT / bare).is_dir():
                 return f"{UPSTREAM}/tree/main/{quote(bare)}"
-            return None
+            # 目录在仓库里不存在（例如只放本地 PDF、被 .gitignore 的 papers/），退成纯文本
+            self.missing.append((base_rel, target))
+            return ""
         if norm in self.pages:
             return self.pages[norm] + anchor
         suffix = Path(norm).suffix.lower()
@@ -405,6 +407,8 @@ def write_page(rel: str, out_rel: str, url: str, weight: int):
     is_section = out_rel.endswith("_index.md") or out_rel == "map.md"
     if out_rel == "map.md":
         title = "全库知识地图"
+    # 形如「视频生成模型（12_video_generation）」的目录名后缀不进标题
+    title = re.sub(r"\s*[（(][A-Za-z0-9_\- ]+[）)]\s*$", "", title).strip() or title
 
     description = ""
     if is_section:

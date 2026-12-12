@@ -7,7 +7,7 @@ hero:
     - words: [{ text: 从一张 GPU， }]
     - words: [{ text: 读到一整套 Agent。 }]
   lead: 硬件架构、集群运维、云原生平台、LLM 理论、推理系统、Agent 与 RAG —— 900 多篇中文长文按目录层级排好，读完一条线就是一套完整的 AI 基础设施认知。
-  note: 15 个分区 · 920 篇文档 · 全站离线搜索
+  note: 16 个分区 · 933 篇文档 · 全站离线搜索
   actions:
     - { label: 打开知识地图, url: docs/map/, icon: fa-solid fa-map, style: primary }
     - { label: 按分区浏览, url: docs/, style: ghost }
@@ -16,14 +16,14 @@ metrics:
   title: 这个库有多大
   animate: false
   items:
-    - { value: 15, label: 主题分区 }
-    - { value: 920, label: 中文文档 }
+    - { value: 16, label: 主题分区 }
+    - { value: 933, label: 中文文档 }
     - { value: 800, suffix: '+', label: 张架构图 }
 
 cards:
   eyebrow: 从哪里开始
-  title: 十五条主线，按硬件到应用的顺序排
-  columns: 3
+  title: 十六条主线，按硬件到应用的顺序排
+  columns: 4
   link_label: 进入
   items:
     - title: 硬件架构与互连
@@ -91,6 +91,11 @@ cards:
       icon: fa-solid fa-wand-magic-sparkles
       desc: AI Native 不等于处处用 LLM：分层框架、Owner 边界与可上线的人机协同方法。
       url: docs/11_ai_native_everything/
+    - title: 视频生成模型
+      meta: 扩散 / 流匹配 DiT
+      icon: fa-solid fa-film
+      desc: 两篇综述打底，底座收敛到流匹配 DiT：3D token 化、缓存复用与量化，重点落在推理成本。
+      url: docs/12_video_generation/
     - title: LLM 应用开发与编排
       meta: 从 Software 1.0 到 3.0
       icon: fa-solid fa-diagram-project
