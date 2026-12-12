@@ -215,3 +215,6 @@ hugo/resources/
 hugo/.hugo_build.lock
 hugo/content/docs/
 hugo/static/docs/
+
+# 12_video_generation：论文 PDF 只留本地，不入库（下载地址见 12_video_generation/papers/README.md）
+12_video_generation/**/*.pdf
