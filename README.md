@@ -151,6 +151,9 @@
 - [Multi-GPU CUDA 编程：从 P2P 到 NCCL](./02_gpu_programming/02_cuda/15_multi_gpu_programming.md)：Peer Access、P2P 带宽、跨 GPU 同步与 NCCL 集合通信
 - [手搓 Attention：从三行循环到看懂 FlashAttention](./02_gpu_programming/02_cuda/21_write_attention_from_scratch.md)：小白入门向，四版递进实跑验证，含 6 张手绘图
 - [手搓 FlashAttention Forward：从 numpy 到 CUDA 的实测差距](./02_gpu_programming/02_cuda/23_flash_attention_forward_cuda.md)：把 online softmax 翻译成四个 CUDA kernel 版本，H100 实测 0.36→5.54 TFLOPS，与生产实现 20 倍差距的三层拆解
+- [手搓 GEMM 优化阶梯：6 级从 naive 到 82.7% cuBLAS](./02_gpu_programming/02_cuda/25_gemm_optimization_ladder.md)：A100 实测逐级归因，最大跳变在 1D→2D blocktiling（+47.9 pt），含三处与教科书口径相反的反直觉发现
+- [手搓 FlashAttention Backward：dQ、dK、dV 与重算](./02_gpu_programming/02_cuda/26_flash_attention_backward.md)：23 篇的下半场，6 kernel 流水线对拍 CPU double ≤1.4e-6，重算/原子/融合三条生产路线的代价账
+- [Triton 入门：从 CUDA 视角看 block-level 编程](./02_gpu_programming/02_cuda/27_triton_intro_vs_cuda.md)：4 个例子逐例对照与 PyTorch 基线实测，fused softmax 快 20%、naive matmul 达 cuBLAS 98%
 
 **Tile-Based 编程**：
 
@@ -867,7 +870,7 @@ AI 进入**开发流程**与**应用架构**之外，还有一条线：进入**�
 
 ## 14. 视频生成模型
 
-- [视频生成模型地图：两篇综述的整理与导读](12_video_generation/01-video-generation-survey-map.md) - 基于 TMLR《Survey of Video Diffusion Models》（93 页）与《Controllable Video Generation: A Survey》（41 页）的地图式整理：范式演化（GAN/自回归→扩散→流匹配 DiT）、视频化三个新问题（时序一致/时空潜空间/数据算力）、VAE 演化线五阶段、可控性七类信号；第六节给出综述缺口（视频 DiT 推理成本）作为后续方向，综述 PDF 同目录归档
+- [视频生成模型综述：范式演化、流匹配底座与推理成本缺口](12_video_generation/01-video-generation-survey-map.md) - 基于 TMLR《Survey of Video Diffusion Models》（93 页）与《Controllable Video Generation: A Survey》（41 页）的地图式整理：范式演化（GAN/自回归→扩散→流匹配 DiT）、视频化三个新问题（时序一致/时空潜空间/数据算力）、VAE 演化线五阶段、可控性七类信号；第六节给出综述缺口（视频 DiT 推理成本）作为后续方向，综述 PDF 在 papers/surveys/ 归档（仅本地）
 
 ---
 
