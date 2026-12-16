@@ -16,6 +16,10 @@
 
 - **[中文 RAG Embedding 模型选型](chinese_rag_embedding_model_selection.md)** — 面向中文业务的完整选型文档：覆盖 BGE、GTE、M3E、Conan、Piccolo 等主流模型的 MTEB-zh 分数、维度与显存、推理吞吐、开源许可；结合检索准确率、部署成本、维护便利性给出分场景推荐。
 
+### 1.4 向量检索与向量数据库
+
+- **[向量数据库 Milvus：架构、索引与在 RAG 里的位置](milvus_vector_database.md)** — 存算分离架构、HNSW / IVF / GPU CAGRA 索引选型、一致性等级与内存规划，以及权限过滤、混合检索在 RAG 链路中的位置。
+
 ## 2. 动手实验
 
 - **[rag_lesson2.ipynb](notebooks/rag_lesson2.ipynb)** — 配套 notebook，覆盖文档加载、chunking、embedding、向量库写入与检索问答的端到端流程，可直接在本地 Jupyter 跑通。

@@ -115,6 +115,7 @@
 
 - **[推理优化参考设计](reference_design/README.md)** — 15 篇系列文章：背景目标、集群规模分类、技术选型、架构设计、性能评估、实施检查清单。
 - **[模型部署](deployment/README.md)** — DeepSeek-V3 H20、Qwen2-VL 昇腾、B300 部署配方与 KV Cache 实践三套方案，基于 logprobs 的输出精度判别与排错方法论，以及 FAST'26 可编程页缓存论文精读（模型加载延迟 −79%）。
+- **[推理服务平台](../04_cloud_native_ai_platform/k8s/11_serving_platforms.md)** — 引擎之上的控制面：KServe、Knative、Ray Serve、NVIDIA Triton 与 AIBrix 的定位与选型（位于云原生 AI 平台分区的 k8s 章）。
 
 ---
 

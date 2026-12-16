@@ -83,6 +83,14 @@
 - [vLLM + LWS：Kubernetes 上的多机多卡推理方案](./04_cloud_native_ai_platform/k8s/04_lws_intro.md)：Kubernetes 原生的大模型推理调度抽象
 - [分布式推理框架](./04_cloud_native_ai_platform/k8s/05_llm_d_intro.md)：基于 Kubernetes 的 LLM 推理架构设计
 - [Containerd 日志分析](./04_cloud_native_ai_platform/k8s/06_containerd_log_analysis.md)：云原生容器运行时的日志排查与分析
+- [从 NFD 到 DRA](./04_cloud_native_ai_platform/k8s/07_nfd_dra.md)：节点特征标签与动态资源分配
+- [调度与弹性的另一半版图](./04_cloud_native_ai_platform/k8s/08_scheduler_and_autoscaling.md)：Koordinator、YuniKorn、KEDA、Cluster Autoscaler 与 Karpenter
+- [Kubernetes 训练编排](./04_cloud_native_ai_platform/k8s/09_training_orchestration.md)：TrainJob、JobSet、MPI Operator 与 KubeRay
+- [训练流水线](./04_cloud_native_ai_platform/k8s/10_training_pipelines.md)：Kubeflow、Katib、KFP、Argo Workflows 与 Flyte
+- [推理服务平台](./04_cloud_native_ai_platform/k8s/11_serving_platforms.md)：KServe、Knative、Ray Serve、Triton 与 AIBrix
+- [云原生网络三件套](./04_cloud_native_ai_platform/k8s/12_network_multus_sriov_cilium.md)：Multus、SR-IOV CNI 与 Cilium
+- [可观测与追踪：OpenTelemetry](./04_cloud_native_ai_platform/k8s/13_observability_otel.md)：AI 集群的指标、追踪与采样
+- [多集群与平台化交付](./04_cloud_native_ai_platform/k8s/14_multi_cluster_karmada_kaito.md)：Karmada 与 KAITO
 
 ### 3.2 GPU 资源管理与虚拟化
 
@@ -119,6 +127,7 @@
   - [后端存储变更手册](./04_cloud_native_ai_platform/storage/juicefs/02_juicefs_backend_storage_migration_guide.md)：生产环境下的存储运维与数据迁移指南
 - [DeepSeek 3FS 设计笔记](./04_cloud_native_ai_platform/storage/deepseek_3fs/01_deepseek_3fs_design_notes.md)：高性能存储系统架构设计与特性分析
 - [NVIDIA ICMS 架构解析](./04_cloud_native_ai_platform/storage/inference_context_memory_storage/01_icms_architecture.md)：面向推理的 KV Cache 存储层架构解析（NVIDIA 已于 2026-03 更名为 CMX，本文沿用发布时名称）
+- [存储底座：CSI、Fluid、Ceph 与 MinIO](./04_cloud_native_ai_platform/storage/03_csi_fluid_ceph_minio.md)：存储接入、数据缓存与对象存储选型
 
 ---
 

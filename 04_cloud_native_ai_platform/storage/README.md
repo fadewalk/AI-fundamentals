@@ -9,6 +9,7 @@
 | [JuiceFS](juicefs/README.md) | 通用分布式文件系统 | 数据与元数据分离，兼容 POSIX，对接 S3/HDFS/MinIO 等后端 |
 | [DeepSeek 3FS](deepseek_3fs/01_deepseek_3fs_design_notes.md) | 训练专用高性能存储 | 面向大规模模型训练的并行文件系统架构 |
 | [ICMS](inference_context_memory_storage/01_icms_architecture.md) | 推理 KV Cache 存储 | NVIDIA 推理上下文内存存储架构解析 |
+| [CSI / Fluid / Ceph / MinIO](03_csi_fluid_ceph_minio.md) | 存储接入、缓存与对象存储 | K8s 存储接口、数据亲和缓存与自建共享存储的选型排障 |
 
 ## 文档
 
@@ -25,6 +26,10 @@
 ### ICMS
 
 - [ICMS 架构解析](inference_context_memory_storage/01_icms_architecture.md) — NVIDIA Rubin 平台的推理上下文存储层 (G3.5)；2026-03 起官方更名为 CMX Context Memory Storage
+
+### 存储接入与对象存储
+
+- [存储底座：CSI、Fluid、Ceph 与 MinIO](03_csi_fluid_ceph_minio.md) — CSI 接口与挂载流程、Fluid 数据集缓存与亲和调度、Ceph 三种接口、MinIO 纠删码与 S3 对接点
 
 ## 相关资源
 

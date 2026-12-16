@@ -35,6 +35,17 @@ Kubernetes 是云原生 AI 平台的操作系统。这一块解析 K8s 在 AI �
 - [分布式推理框架](k8s/05_llm_d_intro.md)：基于 Kubernetes 的 LLM 推理架构设计。
 - [Containerd 日志分析](k8s/06_containerd_log_analysis.md)：云原生容器运行时的日志排查与分析。
 
+**异构设备、训练与推理控制面（增补）**：
+
+- [从 NFD 到 DRA](k8s/07_nfd_dra.md)：节点特征标签与动态资源分配，K8s v1.34 DRA GA。
+- [调度与弹性的另一半版图](k8s/08_scheduler_and_autoscaling.md)：Koordinator、YuniKorn、KEDA、Cluster Autoscaler 与 Karpenter。
+- [Kubernetes 训练编排](k8s/09_training_orchestration.md)：TrainJob、JobSet、MPI Operator 与 KubeRay。
+- [训练流水线](k8s/10_training_pipelines.md)：Kubeflow、Katib、Kubeflow Pipelines、Argo Workflows 与 Flyte。
+- [推理服务平台](k8s/11_serving_platforms.md)：KServe、Knative、Ray Serve、NVIDIA Triton 与 AIBrix。
+- [云原生网络三件套](k8s/12_network_multus_sriov_cilium.md)：Multus、SR-IOV CNI 与 Cilium。
+- [可观测与追踪](k8s/13_observability_otel.md)：OpenTelemetry 在 AI 集群里的落地。
+- [多集群与平台化交付](k8s/14_multi_cluster_karmada_kaito.md)：Karmada 与 KAITO。
+
 ### 2.2 GPU 资源管理与虚拟化
 
 GPU 是整个平台上最昂贵的资源，“如何让它不闲着、不浪费、并且能安全地被多个任务共享”是这一模块的主线。相关内容涵盖虚拟化、切分、远程调用以及池化技术。
@@ -70,3 +81,4 @@ GPU 是整个平台上最昂贵的资源，“如何让它不闲着、不浪费�
 - [后端存储变更手册](storage/juicefs/02_juicefs_backend_storage_migration_guide.md)：生产环境下的存储运维与数据迁移指南。
 - [DeepSeek 3FS 设计笔记](storage/deepseek_3fs/01_deepseek_3fs_design_notes.md)：高性能存储系统架构设计与特性分析。
 - [NVIDIA ICMS 架构解析](storage/inference_context_memory_storage/01_icms_architecture.md)：面向推理的 KV Cache 存储层架构解析（NVIDIA 已于 2026-03 更名为 CMX，本文沿用发布时名称）。
+- [存储底座：CSI、Fluid、Ceph 与 MinIO](storage/03_csi_fluid_ceph_minio.md)：存储接入标准、数据集缓存与集群级共享存储的选型与排障。

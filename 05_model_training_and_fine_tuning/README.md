@@ -29,3 +29,10 @@
 SFT 之后把推理能力推上去要靠 RL，而 RL 有一套自己的系统约束：rollout 由推理引擎产生、梯度由训练框架计算，两个系统对同一份权重算出的 log-probability 并不相同，这个差异会直接把策略梯度带偏。
 
 - [训练不稳，可能是推理引擎的锅：Miles 的三条对齐路线](rl_training/miles-train-rollout-alignment.md) — 以 Miles（SGLang + Megatron-LM）为例拆解三条路线：逐位对齐（代价是 rollout 变慢，且目前只覆盖小型 dense 模型）、让两侧共用同一套量化规则、以及消不掉时的专家路由重放与重要性采样修正。含源码级实现、实测数字与各自的适用边界。
+
+---
+
+## 4. 训练运行时与模型资产
+
+- [torchrun 与 PyTorch 分布式训练：DDP、FSDP 与启动排障](torchrun_distributed.md) — 会合机制、rank 约定、并行策略分工与 K8s 上的常见故障。
+- [模型仓库与特征存储：Model Registry、Hugging Face Hub、MLflow 与 Feast](model_registry_and_features.md) — 模型版本与血缘、权重分发与缓存、实验跟踪、离线在线一致的特征存储。
