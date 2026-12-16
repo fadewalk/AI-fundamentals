@@ -45,6 +45,7 @@ Kubernetes 是云原生 AI 平台的操作系统。这一块解析 K8s 在 AI �
 - [云原生网络三件套](k8s/12_network_multus_sriov_cilium.md)：Multus、SR-IOV CNI 与 Cilium。
 - [可观测与追踪](k8s/13_observability_otel.md)：OpenTelemetry 在 AI 集群里的落地。
 - [多集群与平台化交付](k8s/14_multi_cluster_karmada_kaito.md)：Karmada 与 KAITO。
+- [GitOps 与 Argo CD](k8s/15_gitops_argocd.md)：声明式交付、漂移修正、Flux 对照与 Argo Rollouts 渐进发布。
 
 ### 2.2 GPU 资源管理与虚拟化
 

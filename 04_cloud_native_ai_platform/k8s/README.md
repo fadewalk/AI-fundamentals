@@ -52,3 +52,9 @@ Device Plugin 解决了「卡能不能被看见」，NFD 与 DRA 解决「卡有
 ## 9. 多集群与平台化交付
 
 - [多集群与平台化交付：Karmada 与 KAITO](./14_multi_cluster_karmada_kaito.md) — PropagationPolicy / OverridePolicy 的多集群分发与容灾，以及以模型为中心的 Workspace 一键部署。
+
+## 10. 持续交付：GitOps 与 Argo CD
+
+集群装好只是开始，生产上更常问的是「配置从哪来、谁改过、怎么回滚」。GitOps 用 Git 作为唯一期望状态来源，由集群内控制器持续拉取并对账。
+
+- [GitOps 与 Argo CD：声明式交付、漂移修正与渐进发布](./15_gitops_argocd.md) — GitOps 四原则与 Pull/Push 对比，Argo CD 组件与 Application/AppProject/ApplicationSet、Sync Waves 与 Hooks、Flux CD 对照、Argo Rollouts 金丝雀、密钥方案，以及在 GPU Operator、Kueue、vLLM 平台上的落地与排障。

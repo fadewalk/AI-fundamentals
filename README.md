@@ -91,6 +91,7 @@
 - [云原生网络三件套](./04_cloud_native_ai_platform/k8s/12_network_multus_sriov_cilium.md)：Multus、SR-IOV CNI 与 Cilium
 - [可观测与追踪：OpenTelemetry](./04_cloud_native_ai_platform/k8s/13_observability_otel.md)：AI 集群的指标、追踪与采样
 - [多集群与平台化交付](./04_cloud_native_ai_platform/k8s/14_multi_cluster_karmada_kaito.md)：Karmada 与 KAITO
+- [GitOps 与 Argo CD](./04_cloud_native_ai_platform/k8s/15_gitops_argocd.md)：声明式交付、漂移修正与渐进发布（含 Flux CD 对照）
 
 ### 3.2 GPU 资源管理与虚拟化
 
