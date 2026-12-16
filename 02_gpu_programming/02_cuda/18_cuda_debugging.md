@@ -169,7 +169,7 @@ trap 之后在已失效的 context 上调用 `cudaGetLastError` / `cudaFree`，�
 
 > **边界条件**：memcheck 对 Shared Memory 的标准报错是 "`Invalid __shared__ write ... out of bounds`"，检测的是访问**越过 kernel 的 Shared Memory 分配窗口**的情况。实测中 `sdata[62]`（demo 的 `sdata` 静态声明 32 个元素，SMEM 分配按粒度向上取整，窗口比单个数组声明更大）这类仍在分配窗口内的数组级越界可能不报——越界落在本 kernel 自己的 SMEM 分配空间内。所以 Shared Memory 的数组级越界要靠代码审查（检查所有 `threadIdx.x * stride + offset` 的上限），不能只靠 sanitizer。另一个常见误判：`extern __shared__` 报 out of bounds 不一定是索引错——launch 第三参数（动态 SMEM 字节数）给小了报同样的错，先核对 `<<<grid, block, smem>>>` 的第三参。
 
-![SMEM 分配窗口示意：memcheck 只报越过整个分配窗口的访问；声明的 sdata[32] 之外的 sdata[62] 仍在窗口内，memcheck 静默](assets/debug-smem-window.png)
+![SMEM 分配窗口示意：memcheck 只报越过整个分配窗口的访问；声明的 sdata 32 之外的 sdata 62 仍在窗口内，memcheck 静默](assets/debug-smem-window.png)
 
 Global Memory 越界同理——越出分配且落在未映射地址会被报；写进恰好合法的其他分配则很难区分。
 
