@@ -31,6 +31,17 @@ OpenGitOps 给 GitOps 下了四条原则，记住这四句就能回答 80% 的�
 
 两者不是二选一：**CI 负责构建镜像与测试，CD 阶段交给 GitOps 控制器**。CI 的输出通常是「更新 Git 里的镜像 tag/digest」，然后 Argo CD 拉取并部署。
 
+```mermaid
+flowchart TB
+  A["开发者<br/>PR / 配置变更"] --> B["CI 构建镜像<br/>+ 测试"]
+  B --> C["Git 清单仓库<br/>唯一事实源"]
+  C -->|集群内 Agent 拉取 + 渲染| D["Argo CD / Flux<br/>diff · sync · 自愈"]
+  D -->|Sync / Apply| E["Kubernetes 集群<br/>GPU / 推理 / 训练负载"]
+  E -->|状态 / Health 回传| D
+```
+
+读图：**CI 只把变更写进 Git，真正的部署动作发生在集群内**——所以 CI 不需要持有生产集群的 kubeconfig。集群里被人手动改出漂移时，Self-Heal 会把它拉回 Git 期望状态。
+
 ### GitOps 的边界
 
 GitOps 管的是「怎么把配置从 Git 变成集群状态」，它**不**解决：
@@ -95,14 +106,21 @@ spec:
 
 ### 一次 Sync 的流程
 
-```
-Git 提交 ──▶ repo-server 渲染（Helm / Kustomize / plain）──▶ 期望状态
-                                                       │
-集群实时状态 ◀── application-controller 对比 ──▶ 差异（diff）
-                                                       │
-                                Sync（手动或 automated）──▶ apply 到集群
-                                                       │
-                                Sync waves / hooks 控制顺序 ──▶ Health 检查
+```mermaid
+flowchart TD
+  A["Git 提交 / PR merge"] --> B["repo-server<br/>拉取 + Helm / Kustomize 渲染"]
+  B --> C["期望状态 Desired"]
+  C --> D["application-controller<br/>对比期望 vs 实际"]
+  E["集群实时状态 Live"] --> D
+  D --> F{"存在差异？"}
+  F -->|否| G["Synced / Healthy"]
+  F -->|是 · OutOfSync| H{"Auto-Sync 开启？"}
+  H -->|是| I["按 Sync Wave 顺序 apply<br/>执行 Sync Hooks"]
+  H -->|否| J["等待人工 Sync"]
+  J --> I
+  I --> K["Health 检查 · 状态回写"]
+  E -. Self-Heal 修正漂移 .-> I
+  K --> D
 ```
 
 1. 用户把清单改动提交到 Git；
@@ -178,6 +196,15 @@ Argo CD 负责「把清单同步下去」，但如果想做到**金丝雀（Cana
 - 流量切换依赖入口控制器/服务网格（Istio、NGINX Ingress、Gateway API、SMI 等），没有流量拆分能力时只能做副本比例。
 
 流程：Git 里镜像 digest 变更 → Argo CD sync `Rollout` → Rollouts 控制器按步骤放量 → `AnalysisRun` 查指标 → 通过则晋级，否则中止并回滚。Argo CD 看 `Rollout` 的 Health，两个控制器配合完成渐进发布。
+
+```mermaid
+flowchart TB
+  A["Git 更新<br/>镜像 digest"] --> B["Argo CD Sync<br/>Rollout"]
+  B --> C["Rollouts 控制器<br/>10% → 50% → 100%<br/>每步 pause"]
+  C --> D["AnalysisRun<br/>查 Prometheus 指标<br/>成功率 / P99"]
+  D -->|达标| E["晋级 100%"]
+  D -->|不达标| F["中止并自动回滚"]
+```
 
 ### 相关概念别混淆
 
