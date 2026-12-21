@@ -65,6 +65,9 @@
   - [GPUDirect Async 深拆：把通信的控制权从 CPU 手里拿回来](./03_ai_cluster_ops/06_gpudirect_async/01_gpudirect-async-deep-dive.md) - 控制面十年演进：GDA → IBGDA → GDAKI 三代机制、NCCL 2.28 GIN 双后端、mKernel 持久内核三路重叠与控制路径三路线对比
   - [BaM 深拆：GPU 主动发起 NVMe 访问的完整链路](./03_ai_cluster_ops/06_gpudirect_async/03_bam-deep-dive.md) - GPUDirect Async KI Storage 源码级拆解：队列对驻留显存、st.mmio 门铃、ticket 轮换缓存、二次读一致性屏障，与 MFlashKV 引擎同族对照
   - [GPU-SSD 研究地图：BaM 之后的机制线与应用线](./03_ai_cluster_ops/06_gpudirect_async/04_gpu-ssd-research-map.md) - 机制线（AGILE/CAM/CoPilotIO/GORIO/uGDS）与应用线（Janus/Tutti/MFlashKV）两条谱系、对照总表与演进空档
+  - [DeepSeek 3FS 论文拆解：1 EiB 生产存储的带宽、一致性与兼容性](./03_ai_cluster_ops/07_storage_3fs/01_deepseek_3fs_paper.md) - 论文行号级拆解：data-decoupled FUSE 客户端、FoundationDB 元数据三机制、BIBD 链表放置、240 节点生产集群实测与 DSec 新角色
+  - [USRBIO 源码深拆：3FS 怎么把 FUSE 的数据路径搬进共享内存](./03_ai_cluster_ops/07_storage_3fs/02_usrbio_io_ring.md) - vnext 分支源码逐跳拆解：两条共享内存协议、ring 布局与提交位、自创管道门铃、凑批三模式、-EAGAIN 背压，与 io_uring 逐点对照，篇末附 FUSE 架构讲解（securefs 实例）
+  - [chain 复制与故障恢复源码深拆：3FS 的读写提交语义](./03_ai_cluster_ops/07_storage_3fs/03_chain_replication.md) - 写路径四步、CoW 双版本提交语义、FDB 租约主选举、generateNewChain 重排与版本化拉取路由、CR→EC 双形态与三个 GC 辨析
 
 ---
 
@@ -174,6 +177,10 @@
 **Kernel 编译器与 Megakernel**：
 
 - [launch、occupancy、overlap：什么时候手写 kernel，什么时候交给编译器](./02_gpu_programming/05_compiler/01_kernel-compiler-megakernel.md)：TVM（schedule 分离）、Mirage（三层联合超优）、MPK（整模型 megakernel）三级递进，配三 regime 决策轴与 launch-bound 微基准
+- [PipeLink 调研：把 megakernel 拆成包，再用链接器合回来](./02_gpu_programming/05_compiler/02_pipelink.md)：PKU-DAIR 的 GPU kernel 链接器，stage 各自打包成 .plink 再合成 fused kernel，四个 showcase 实测接缝 ≤0.2%
+- [大模型生成 GPU kernel 现状：常规算子能上线，极致性能仍靠人](./02_gpu_programming/05_compiler/03_ai-kernel-generation.md)：四类方案谱系（基准竞技场 / agentic / RL / 进化搜索）+ NVIDIA 官方动作 +「跨项目数字不可直读」口径分析
+- [torch.compile 深拆：一行装饰器到 Triton kernel 的完整链路](./02_gpu_programming/05_compiler/04_torch_compile_inductor.md)：Dynamo 捕图 + Inductor codegen 两段式源码拆解（torch 2.12.0），三档 mode 的真实选项表与 GPU 实测
+- [num_stages 到底调了什么：Triton 编译流水线源码拆解（3.6 口径）](./02_gpu_programming/05_compiler/05_triton_compiler_stack.md)：@triton.jit 到 cubin 五阶段逐 pass 拆解，水线只进 make_ttgir，实测 async_copy = 2×段数
 
 **量化 GEMM 算子**：
 
@@ -530,17 +537,18 @@ SGLang 以 RadixAttention 前缀缓存和高效调度器著称，涵盖 KV Cache
 **vLLM 核心机制分析**：
 
 - [vLLM 推理系统优化与分析](09_inference_system/vllm/README.md) - vLLM 底层机制和系统架构的深度解构
-- [vLLM 注意力机制演进与支持全景](09_inference_system/vllm/module_analysis/attention_mha_mla_nsa.md) ([配套 PPT](09_inference_system/vllm/module_analysis/attention_mha_mla_nsa.pptx)) - 从 MHA 到 MLA 与 NSA 的架构解析及 vLLM 支持现状
-- [vLLM 内置 KV Cache Offloading 模块解析](09_inference_system/vllm/module_analysis/native_kv_offloading.md) - 原生 KV Cache CPU Offloading 功能原理与实现
-- [vLLM Hybrid KV Cache Manager](09_inference_system/vllm/module_analysis/hybrid_kv_cache_manager_deep_dive.md) - vLLM 针对混合注意力架构的显存优化机制
-- [权重加载慢在哪：vLLM 加载路径全链拆解](09_inference_system/vllm/module_analysis/weight_loading_deep_dive.md) - 默认路径逐帧慢放（mmap 流式 + 裸拷贝 + TP 读放大）、load_format 备选出口、两条 GDS 插件线与零拷贝重启
-- [vLLM CUDA Graphs 深度解析](09_inference_system/vllm/module_analysis/cuda_graph_deep_dive.md) - 深入探讨 vLLM 解码阶段 CUDA Graphs 的核心机制与实践
+- [vLLM 注意力机制演进与支持全景](09_inference_system/vllm/module_analysis/06_attention_mha_mla_nsa.md) ([配套 PPT](09_inference_system/vllm/module_analysis/06_attention_mha_mla_nsa.pptx)) - 从 MHA 到 MLA 与 NSA 的架构解析及 vLLM 支持现状
+- [vLLM 内置 KV Cache Offloading 模块解析](09_inference_system/vllm/module_analysis/01_native_kv_offloading.md) - 原生 KV Cache CPU Offloading 功能原理与实现
+- [vLLM KVConnector 生态源码深拆：PD 传输、存储池与分层卸载](09_inference_system/vllm/module_analysis/02_kv_connector_ecosystem.md) - 树内 18 个连接器按 KV 去向三分（PD 传输/存储池/组合）：Nixl 双向传输 480s TTL、mooncake 两种形态之辨、HF3FS 连接器、OffloadingConnector 分层引擎与无 TTL 淘汰，附 FSOffloadingSpec 文档与源码版本差声明
+- [vLLM Hybrid KV Cache Manager](09_inference_system/vllm/module_analysis/03_hybrid_kv_cache_manager_deep_dive.md) - vLLM 针对混合注意力架构的显存优化机制
+- [权重加载慢在哪：vLLM 加载路径全链拆解](09_inference_system/vllm/module_analysis/05_weight_loading_deep_dive.md) - 默认路径逐帧慢放（mmap 流式 + 裸拷贝 + TP 读放大）、load_format 备选出口、两条 GDS 插件线与零拷贝重启
+- [vLLM CUDA Graphs 深度解析](09_inference_system/vllm/module_analysis/04_cuda_graph_deep_dive.md) - 深入探讨 vLLM 解码阶段 CUDA Graphs 的核心机制与实践
 - [vLLM Router 架构解析](09_inference_system/vllm/routing/router.md) - 高性能、轻量级请求转发系统
 - [vLLM Semantic Router](09_inference_system/vllm/routing/semantic_router_deep_dive.md) - 基于语义的智能路由策略
-- [DeepSeek V4 长上下文注意力支持解析](09_inference_system/vllm/module_analysis/deepseek_v4_attention_support.md) - 深入探讨 vLLM 对 DeepSeek V4 模型高效注意力机制的底层实现与算子优化
-- [PagedAttention 退役的技术原因](09_inference_system/vllm/module_analysis/pagedattention_retirement.md) - 从 MLA 不兼容、两遍遍历浪费带宽、无原生 FP8 计算、模板爆炸等角度分析 PagedAttention 被取代的技术必然性
-- [gpu-memory-utilization 的谢幕：vLLM 如何用「实测」替代「估算」](09_inference_system/vllm/module_analysis/gpu-memory-utilization-retirement.md) - VMM 机制、四步显存核算流程与可增长 KV Cache 的前瞻分析
-- [MLA 的 TP 切分：KV Cache 冗余分析](09_inference_system/vllm/module_analysis/mla_tp_kv_redundancy.md) - MLA 将 KV cache 压缩到标准 MHA 的 ~1.4%（FP8 口径），但 TP 对其显存节省为 0%，冗余率达 87.5%
+- [vLLM 中的 DeepSeek V4：高效长上下文注意力](09_inference_system/vllm/module_analysis/07_deepseek_v4_attention_support.md) - 深入探讨 vLLM 对 DeepSeek V4 模型高效注意力机制的底层实现与算子优化
+- [PagedAttention 退役的技术原因](09_inference_system/vllm/module_analysis/12_pagedattention_retirement.md) - 从 MLA 不兼容、两遍遍历浪费带宽、无原生 FP8 计算、模板爆炸等角度分析 PagedAttention 被取代的技术必然性
+- [gpu-memory-utilization 的谢幕：vLLM 如何用「实测」替代「估算」](09_inference_system/vllm/module_analysis/13_gpu-memory-utilization-retirement.md) - VMM 机制、四步显存核算流程与可增长 KV Cache 的前瞻分析
+- [MLA 的 TP 切分：为什么 8 张 GPU 存了同一份 KV cache](09_inference_system/vllm/module_analysis/14_mla_tp_kv_redundancy.md) - MLA 将 KV cache 压缩到标准 MHA 的 ~1.4%（FP8 口径），但 TP 对其显存节省为 0%，冗余率达 87.5%
 
 **显存与缓存优化**：
 
@@ -627,7 +635,7 @@ DeepSeek 模型极致性能优化实战，深度解析 vLLM 宽端点 (Wide Endp
 
 - [vLLM WideEP 架构](09_inference_system/vllm/hardware_optimization/deepseek_blackwell_wide_ep.md) - vLLM 宽端点 (Wide Endpoint) 架构解析
 - [Scaling DeepSeek on Blackwell](09_inference_system/vllm/hardware_optimization/scaling_deepseek_blackwell.pptx) - DeepSeek 在 Blackwell 平台上的扩展性优化
-- [从 MLA 到 CSA + HCA：DeepSeek 注意力架构的进化之路](09_inference_system/vllm/module_analysis/deepseek_attention_evolution_mla_to_csa_hca.md) - 结合 vLLM 推理引擎源码，深度解析 DeepSeek 注意力机制演进
+- [从 MLA 到 CSA + HCA：DeepSeek 注意力架构的进化之路](09_inference_system/vllm/module_analysis/08_deepseek_attention_evolution_mla_to_csa_hca.md) - 结合 vLLM 推理引擎源码，深度解析 DeepSeek 注意力机制演进
 - [155 万亿 tokens/天背后的引擎：DeepInfer 源码拆解](09_inference_system/deepinfer/deepinfer-source-deep-dive.md) - DeepSeek V4.1-Flash 生产推理引擎的源码级拆解：ZOS 异步流水线、DSpark 变长验证、YOCO/SWA 截断与 Wide-EP；引擎核心在仓库里，3FS KV 存储、Entrypoint 前缀匹配、请求级 LB 不在
 - [118 元一卡一小时：DeepInfer 昇腾生产代码拆解（二）](09_inference_system/deepinfer/deepinfer-source-deep-dive-v2.md) - 六周演进（社区 SM120 移植、昇腾代码落地）与关键机制重写（含行号对照），分平台账本：950DT $17.6 vs SM100 $47.5
 

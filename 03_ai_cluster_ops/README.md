@@ -91,3 +91,11 @@ GPUDirect RDMA 修通了数据面之后，瓶颈挪到了控制面：每发一�
 - **存储数据面**：[GPUDirect Storage 与 cuFile](06_gpudirect_async/02_gpudirect-storage-cufile.md)：NVMe 直达显存的三条路径与兼容模式陷阱，`gdscheck` 实测案例（装了 GDS 但跑在兼容模式），2026 年 cuFile 开源后的生态变化。
 - **BaM 深拆**：[BaM 深拆：GPU 主动发起 NVMe 访问的完整链路](06_gpudirect_async/03_bam-deep-dive.md)：GPUDirect Async KI Storage 的源码级展开：队列对驻留显存、`st.mmio` 门铃、ticket 轮换缓存、二次读一致性屏障（HEAD `315fadf` + ASPLOS'23 论文逐行核对），与 MFlashKV I/O 引擎的同族对照。
 - **研究地图**：[GPU-SSD 研究地图：BaM 之后的机制线与应用线](06_gpudirect_async/04_gpu-ssd-research-map.md)：机制线（AGILE/CAM/CoPilotIO/GORIO/uGDS）与应用线（Janus/Tutti/检索加速一代）两条谱系、对照总表、三条演进趋势与三个空档，口径分级标注。
+
+## 8. [存储专题：DeepSeek 3FS](07_storage_3fs/README.md)
+
+DeepSeek 的高带宽分布式文件系统，为 AI 训练/推理 workload 设计：元数据存 FoundationDB，数据面全 Direct I/O + CoW，客户端走 data-decoupled FUSE 与 USRBIO 共享内存直通。2026-12-18 仓库重发时随 `docs/3fs_paper.pdf` 公开了专门的系统论文。
+
+- **论文拆解**：[DeepSeek 3FS 论文拆解：1 EiB 生产存储的带宽、一致性与兼容性](07_storage_3fs/01_deepseek_3fs_paper.md)：论文全文行号级拆解——问题三角（带宽/一致性/兼容性）、data-decoupled FUSE 客户端（Iov/Ior 共享内存、io_uring 式、按 chunk server 聚合 RPC）、绕开 I/O 路事务的三条元数据机制、BIBD 链表放置（Fano 平面示例）、240 节点生产集群实测（~1 EiB、KV Cache 读峰值 10.8 TiB/s、写每 20 分钟突发 = checkpoint）、README 与论文口径差异标注，以及 DSec（ATC 2026 一审）里 sandbox 镜像存储的新角色（2026-12-19）。
+- **USRBIO 源码深拆**：[USRBIO 源码深拆：3FS 怎么把 FUSE 的数据路径搬进共享内存](07_storage_3fs/02_usrbio_io_ring.md)：vnext 分支源码逐跳拆解——两条共享内存建立协议、ring 布局与 ioLen bit63 提交位、自创管道门铃、daemon 三 watcher 与凑批三模式、-EAGAIN 背压无 overflow、blob 目录第二协议面；与 io_uring 逐点对照，篇末附 FUSE 架构讲解（以 securefs 为例）（2026-12-20）。
+- **chain 复制与故障恢复**：[chain 复制与故障恢复源码深拆：3FS 的读写提交语义](07_storage_3fs/03_chain_replication.md)：写路径四步（doUpdate → doPersist → forward → doCommit）、CoW 双版本承载「已传播未提交」、心跳判死与 FDB 租约主选举（无 ZooKeeper）、generateNewChain 重排与版本化拉取路由、CR→EC 双形态与 ec_worker 后台转换、三个 GC 层面辨析（2026-12-20）。
