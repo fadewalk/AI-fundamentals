@@ -161,6 +161,8 @@
 - [GPU 访问系统内存：MMU、IOMMU、MMIO、mmap、ioremap 五种机制对照](./02_gpu_programming/02_cuda/19_gpu_system_memory_access.md)：GPU 页表、IOMMU、BAR、CUDA VMM 与 zero-copy / managed memory 的机制对照
 - [GPU 显存互访：同进程 P2P、跨进程 IPC 与 VMM Fabric](./02_gpu_programming/02_cuda/20_gpu_peer_memory_access.md)：跨 GPU 访问的地址机制、性能边界，以及 FlashAttention 与 SGLang KV Cache 的选择
 - [GPU 访问 SSD 的四种方式：CPU staging、GPUDirect Storage、BaM 与 MFlashKV](./02_gpu_programming/02_cuda/22_gpu_storage_access.md)：以谁发起读、数据经过谁、谁决定读什么三问对照四条路径，给出选型建议与适用边界
+- [CPU 直接访问 GPU 显存：GDRCopy、BAR1 与写合并映射](./02_gpu_programming/02_cuda/28_cpu_direct_gpu_memory_access.md)：GDRCopy 把 cudaMalloc 显存经 BAR1 映射进 CPU 用户态，Pin 一次反复用；A100 实测写 14.9 GB/s、读慢 23 倍、轮询往返 2.4 μs
+- [GPU 访问网卡：GPUDirect RDMA、nvidia-peermem 与 ibverbs 注册链路](./02_gpu_programming/02_cuda/29_gpu_nic_access.md)：显存注册给 RDMA 网卡的四层链路（ibv_reg_mr → ib_core → peermem → nvidia_p2p）；A100 + CX-6 实测三层部署门槛（inbox ib_core 无 peer-memory 符号）——MLNX_OFED 存在的理由
 - [Multi-GPU CUDA 编程：从 P2P 到 NCCL](./02_gpu_programming/02_cuda/15_multi_gpu_programming.md)：Peer Access、P2P 带宽、跨 GPU 同步与 NCCL 集合通信
 - [手搓 Attention：从三行循环到看懂 FlashAttention](./02_gpu_programming/02_cuda/21_write_attention_from_scratch.md)：小白入门向，四版递进实跑验证，含 6 张手绘图
 - [手搓 FlashAttention Forward：从 numpy 到 CUDA 的实测差距](./02_gpu_programming/02_cuda/23_flash_attention_forward_cuda.md)：把 online softmax 翻译成四个 CUDA kernel 版本，H100 实测 0.36→5.54 TFLOPS，与生产实现 20 倍差距的三层拆解
