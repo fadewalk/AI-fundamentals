@@ -1,18 +1,20 @@
 # CUDA 编程 (CUDA Programming)
 
-这个目录覆盖了从零开始系统学习 CUDA 编程的完整路径：执行模型 → 核心架构 → 异步流 → 编程范式 → 内存管理 → 性能调优 → 调试。27 篇文章外加 20 个可运行 benchmark 与示例程序，大部分配有 A100 实测验证。
+这个目录覆盖了从零开始系统学习 CUDA 编程的完整路径：执行模型 → 核心架构 → 异步流 → 编程范式 → 内存管理 → 性能调优 → 调试。29 篇文章外加 20 个可运行 benchmark 与示例程序，大部分配有 A100 实测验证。
 
 ## 推荐阅读顺序
 
 编号是撰写顺序，不完全等于学习顺序。按依赖关系推荐分四阶段阅读：
 
-**阶段一 · 入门与第一个实战**（3 篇）：[01 导论](01_gpu_programming_introduction.md) → [02 CUDA 核心详解](02_cuda_cores.md) → [10 Reduction](10_reduction.md)（第一个完整的逐级优化案例，入门后最早的实战）
+**阶段一 · 入门与第一个实战**（3 篇）：[导论](01_gpu_programming_introduction.md) → [CUDA 核心详解](02_cuda_cores.md) → [Reduction](10_reduction.md)（第一个完整的逐级优化案例，入门后最早的实战）
 
-**阶段二 · 核心机制**（7 篇）：[12 GPU 内存管理](12_gpu_memory_management.md) → [13 Shared Memory 与 Bank Conflict](13_shared_memory_bank_conflict.md) → [14 Warp-level Programming](14_warp_level_programming.md) → [11 Tensor Core GEMM](11_tensor_core_gemm.md)（Tensor Core 初见）→ [16 异步拷贝与 Pipeline](16_async_copy_pipeline.md) → [03 流处理机制](03_cuda_streams.md) → [07 Streams 并发实战](07_cuda_streams_concurrency.md)（也可与阶段三并行）
+**阶段二 · 核心机制**（7 篇）：[GPU 内存管理](12_gpu_memory_management.md) → [Shared Memory 与 Bank Conflict](13_shared_memory_bank_conflict.md) → [Warp-level Programming](14_warp_level_programming.md) → [Tensor Core GEMM](11_tensor_core_gemm.md)（Tensor Core 初见）→ [异步拷贝与 Pipeline](16_async_copy_pipeline.md) → [流处理机制](03_cuda_streams.md) → [Streams 并发实战](07_cuda_streams_concurrency.md)（也可与阶段三并行）
 
-**阶段三 · 方法论、调试与手搓实战**（7 篇）：[17 Roofline 调优方法论](17_roofline_optimization.md) → [18 CUDA 调试实战](18_cuda_debugging.md) → [24 Cooperative Reduction](24_cooperative_reduction.md)（10 篇续篇）→ [25 GEMM 优化阶梯](25_gemm_optimization_ladder.md)（核心大实战）→ [21 手搓 Attention](21_write_attention_from_scratch.md) → [23 FA Forward](23_flash_attention_forward_cuda.md) → [26 FA Backward](26_flash_attention_backward.md)（手搓三部曲）
+**阶段三 · 方法论、调试与手搓实战**（7 篇）：[Roofline 调优方法论](17_roofline_optimization.md) → [CUDA 调试实战](18_cuda_debugging.md) → [Cooperative Reduction](24_cooperative_reduction.md)（10 篇续篇）→ [GEMM 优化阶梯](25_gemm_optimization_ladder.md)（核心大实战）→ [手搓 Attention](21_write_attention_from_scratch.md) → [FA Forward](23_flash_attention_forward_cuda.md) → [FA Backward](26_flash_attention_backward.md)（手搓三部曲）
 
-**阶段四 · 提交、访问边界与生态**（其余 10 篇按需）：[08 Launch 开销](08_kernel_launch_latency.md) → [09 CUDA Graphs](09_cuda_graphs.md)（提交开销两篇连续）→ [15 Multi-GPU](15_multi_gpu_programming.md) → [27 Triton 入门](27_triton_intro_vs_cuda.md)（建议在 25 之后读）→ [04 SIMT vs Tile-Based](04_simt_vs_tile_based.md) → [19 GPU 访问系统内存](19_gpu_system_memory_access.md) → [20 GPU 间访问](20_gpu_peer_memory_access.md) → [22 GPU 访问 SSD](22_gpu_storage_access.md)（访问三部曲）→ [05 NUMA API](05_cuda_numa_api.md) → [06 原子与 PCIe 查询](06_device_attributes.md)
+**阶段四 · 提交、访问边界与生态**（其余 12 篇按需）：[Launch 开销](08_kernel_launch_latency.md) → [CUDA Graphs](09_cuda_graphs.md)（提交开销两篇连续）→ [Multi-GPU](15_multi_gpu_programming.md) → [Triton 入门](27_triton_intro_vs_cuda.md)（建议在 25 之后读）→ [SIMT vs Tile-Based](04_simt_vs_tile_based.md) → [NUMA API](05_cuda_numa_api.md) → [原子与 PCIe 查询](06_device_attributes.md)
+
+**访问系列**（5 篇，GPU 作发起方的三部曲加两个反向视角）：[GPU 访问系统内存](19_gpu_system_memory_access.md) → [GPU 间访问](20_gpu_peer_memory_access.md) → [GPU 访问 SSD](22_gpu_storage_access.md) → [CPU 直接访问 GPU 显存](28_cpu_direct_gpu_memory_access.md)（方向反转：CPU 作发起方）→ [GPU 访问网卡](29_gpu_nic_access.md)（RDMA 网卡方向）
 
 依赖要点：25 需要 13/14/16 打底；23/26 需要 21；27 的对照例子引用 25；09 与 08 成对。外部课程资源的五阶段路径见 [99_courses/cuda-learning-path.md](../99_courses/cuda-learning-path.md)，两者互为对照。
 
@@ -123,7 +125,7 @@ _GPU Architecture and Programming — An Introduction_：
 
 ## 17. [CUDA 性能调优方法论——从 Roofline Model 到 ncu 诊断](17_roofline_optimization.md)
 
-- 方法论文章，建立分级诊断框架：Roofline Model（天花板分析）→ ncu 三指标（瓶颈定位）→ 6 级逐级优化 Checklist。含 5 张手绘图（两层天花板图 / Roofline 模型图 / 诊断决策树 / 6 级递进图 / GEMM 调优案例）。
+- 方法论文章，建立分级诊断框架：Roofline Model（天花板分析）→ ncu 三指标（瓶颈定位）→ 6 级逐级优化 Checklist。
 - 案例：朴素 GEMM 从 Level 0 → Level 6 的完整调优过程（规划加速比 ~80×）。
 - 包含优化边界分析（边际收益递减、"够好了"的判断标准）。
 
@@ -131,7 +133,6 @@ _GPU Architecture and Programming — An Introduction_：
 
 - 系统讲解 CUDA 调试工具链：`cuda-gdb`（断点、寄存器/Shared Memory 检查、NaN 定位、batch 取证）、`compute-sanitizer` 四工具（越界/race/未初始化/同步错误检测、内存泄漏）、`cudaError_t` 错误处理模式（同步 vs 异步 error、生产环境宏）。
 - 常见 Bug 排查 SOP：NaN、Hang、间歇性错误、内存泄漏；sanitizer 性能代价为 A100 实测口径（racecheck 对 μs 短 kernel 膨胀可达万倍级）。
-- 含 3 张手绘图：工具决策树、同步 vs 异步错误时序、SMEM 分配窗口漏报示意。
 - 排查流程已整理为 Agent 技能 [/cuda-debugger](https://github.com/ForceInjection/cuda-code-skill)（按症状选工具 → 诊断 → 解读输出）。
 
 ## 19. [GPU 访问系统内存——MMU、IOMMU、MMIO、mmap、ioremap 五种机制对照](19_gpu_system_memory_access.md)
@@ -139,7 +140,7 @@ _GPU Architecture and Programming — An Introduction_：
 - 先把 Linux 的五个机制放回各自的层：MMU / IOMMU 是硬件地址翻译，MMIO 是 CPU 访问设备窗口，mmap / ioremap 是软件映射。
 - 再映射到 GPU：GPU 页表 / GMMU、系统 IOMMU、BAR0 / BAR1、CUDA VMM、驱动 ioremap；区分数据面和控制面。
 - 用五条端到端路径串起来：pageable copy、pinned copy、zero-copy、managed memory、peer / coherent。
-- 含 4 张手绘图，以及 Linux 源码、CUDA 文档和 NVIDIA 开源内核模块的源文件索引。
+- 附 Linux 源码、CUDA 文档和 NVIDIA 开源内核模块的源文件索引。
 
 ## 20. [GPU 如何访问另一块 GPU 的显存——同进程 P2P、跨进程 IPC 与 VMM Fabric](20_gpu_peer_memory_access.md)
 
@@ -147,12 +148,12 @@ _GPU Architecture and Programming — An Introduction_：
 - 同进程走 UVA 和 peer access；跨进程走 `cudaIpc` 或 VMM POSIX FD；跨节点同一 NVLink 域走 VMM FABRIC + IMEX。
 - 说明 P2P 的顺序、IOMMU/ACS、带宽口径，以及 SGLang Engram `peer_read` 与 KV Cache 分片聚合的区别。
 - 从 FlashAttention 的 tiling 和 paged KV 看 kernel 为什么默认 K/V 在本地 HBM，以及远端 K/V 会改变哪些假设。
-- 含 5 张手绘图，以及 CUDA Runtime / Driver API、PTX 内存模型和 SGLang 上游源码索引。
+- 附 CUDA Runtime / Driver API、PTX 内存模型和 SGLang 上游源码索引。
 
 ## 21. [手搓 Attention：从三行循环到看懂 FlashAttention](21_write_attention_from_scratch.md)
 
 - 小白入门向：从三重循环、矩阵化、减 max 到分块与 online softmax，四个版本递进，每版都能跑。
-- 数值溢出边界（fp16 分数 11.1 / fp32 分数 88.7）与四版一致性全部实测验证；含 6 张手绘图。
+- 数值溢出边界（fp16 分数 11.1 / fp32 分数 88.7）与四版一致性全部实测验证。
 - 与第 20 篇和 [TileLang FlashAttention 拆解](../03_tilelang/02_tilelang_flash_attention.md)互为对照。
 
 ## 22. [GPU 访问 SSD 的四种方式——CPU staging、GPUDirect Storage、BaM 与 MFlashKV](22_gpu_storage_access.md)
@@ -161,7 +162,7 @@ _GPU Architecture and Programming — An Introduction_：
 - 每种方案一图一码：`cudaMemcpy` staging、cuFile 五步生命周期（含 compat mode 静默回落陷阱）、`bafs_ptr` 解引用、IoRequest/IoStatus 批描述符。
 - 实测：SSD→GPU 四条路径与 cuFile compat 回落（pinned 18.0 / O_DIRECT 两跳 4.80 / compat 回落 1.78–2.20 GB/s，单卡单盘 Hopper + NVMe，未装 `nvidia-fs.ko`）；GDS 直通、BaM、MFlashKV 未实测。
 - 选型建议与适用边界：性能数字区分实测口径与厂商口径（MFlashKV 论文测试床未复现），BaM 为研究原型。
-- 含 5 张手绘图（四路径总览图 + 每方案一张），前置篇为第 19 篇，MFlashKV 细节互链 `09_inference_system/minimax_m4/` 系列。
+- 前置篇为第 19 篇，MFlashKV 细节互链 `09_inference_system/minimax_m4/` 系列。
 
 ## 23. [手搓 FlashAttention Forward：从 numpy 到 CUDA 的实测差距](23_flash_attention_forward_cuda.md)
 
@@ -192,6 +193,20 @@ _GPU Architecture and Programming — An Introduction_：
 - 4 个例子（vecadd/归约/fused softmax/matmul）从 CUDA 视角过 Triton，PyTorch 基线实测：fused softmax 快 20%（融合收益）、naive matmul 达 cuBLAS 98%。
 - block-level vs thread-level 编程模型对照：coalescing/SMEM/同步交给编译器，与 04 篇 cuTile、03_tilelang 同族。
 - 选型口径：融合算子与快速迭代选 Triton，极致调度控制（warptiling/TMA）留 CUDA。
+
+## 28. [CPU 直接访问 GPU 显存——GDRCopy、BAR1 与写合并映射](28_cpu_direct_gpu_memory_access.md)
+
+- 访问系列的第四篇，方向反转：CPU 作发起方直读直写 GPU 显存。GDRCopy 把 `cudaMalloc` 显存经 BAR1（A100 128 GiB，整段显存可映射）映射进 CPU 用户态，Pin 一次反复用，绕开 cudaMemcpy 的微秒级软件开销。
+- 机制三层拆到底：gdrdrv 内核 mmap 链路（9 个 ioctl、WC 判定按平台一致性、VM_DONTCOPY 与 6.15+ fork 行为）、拷贝路径 SIMD 派发（SSE4.1/AVX2/MOVDIR64B/AVX512-仅 Intel 的 NT store + sfence）、同步模型（CPU volatile+mfence ↔ GPU `cuda::atomic_ref` system scope）。
+- 实测（A100 SXM4 + 驱动 580.178.04 + 内核 6.2，2026-12-21）：sanity 全过、写 14864 MB/s / 读 633 MB/s（不对称约 23.5 倍，与 README B200 口径 25 倍互证）、pplat 轮询往返 2.4 μs；cudaMemcpy 对照 128 KiB 写快 4 倍 / 读慢 4 倍，非对称边界两个口径都成立。
+- 生态定位：UCX gdr_copy transport 与 NCCL v2.31.2+ 内部 GDRCopy 后端的底层；与 `nvidia-peermem`（GPU↔NIC 方向）同根、方向相反，peermem 侧见下一篇。
+
+## 29. [GPU 访问网卡——GPUDirect RDMA、nvidia-peermem 与 ibverbs 注册链路](29_gpu_nic_access.md)
+
+- 访问系列第五篇：GPU 显存注册给 RDMA 网卡的四层链路——`ibv_reg_mr` verb → ib_core ib_umem 层 → peermem 的 acquire/get_pages/dma_map → `nvidia_p2p` 页表翻译成 NIC DMA 地址；NCCL 的注册 flags 实码（reg.cc:28-31）与 RELAXED_ORDERING 语义逐条核对。
+- peermem 源码层（580.178.04 实机文件逐行）：默认只注册一个 `nv_mem` persistent client（legacy 参数才有双 client）、invalidate 路径与 CUDA 12.2 修复的并发 race、MIG/vGPU 不支持 persistent 映射。
+- 实测是部署门槛的活案例（A100 + CX-6 + inbox 内核）：`ib_core.ko` 不导出 peer-memory 符号（`nm -D` 计数 0）→ `modprobe nvidia_peermem` 失败于 Unknown symbol → `ibv_get_device_list` 为空，三层证据与官方「需 MLNX_OFED/DOCA-OFED」的要求对上；数据面数字采用官方 2014 K40+FDR 口径（GDR 延迟 <2 μs、交叉点 400-500 KB）。
+- completion 与轮询的张力：官方 §3.7 判 GPU 并发读 RDMA 写入内存为 data race、RELAXED_ORDERING 下轮询最后一字节不保证——与 28 篇有官方背书的 2.4 μs 轮询形成对照。
 
 ## 参考资料
 
